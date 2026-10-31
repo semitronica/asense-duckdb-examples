@@ -37,6 +37,17 @@ CI compiles every example on each push. It runs them against the data only when 
 | `05_fft_spectrum.py` | What does the vibration spectrum look like, and which spectra hold spikes? |
 | `06_lden_lnight.py` | How loud is it by day, evening and night? (needs an `env` table; stops cleanly without one) |
 
+## Notebooks
+
+`notebooks/` holds each example as a Jupyter notebook, with its question as the title. They are generated from the scripts, so edit the script and regenerate:
+
+```sh
+uv run --no-project --with nbformat python scripts/make_notebooks.py
+uv run --no-project --with nbformat --with nbclient --with ipykernel --with duckdb --with polars --with pyarrow python scripts/run_notebooks.py
+```
+
+The second command runs every notebook and fails on the first cell that errors.
+
 ## Licence
 
 See `LICENSE`.
