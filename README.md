@@ -24,6 +24,8 @@ uv run examples/01_read_one_device.py
 
 or, with your own environment, `pip install duckdb polars pyarrow` and `python examples/01_read_one_device.py`.
 
+CI compiles every example on each push. It runs them against the data only when the repository variable `ASENSE_DATA_URL` points to a `.zip` of the export's `data` folder, because the dataset is not part of this repo.
+
 ## Examples
 
 | File | Question |

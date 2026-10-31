@@ -1,0 +1,33 @@
+name: examples
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Compile every example
+        run: uv run --no-project --python 3.12 python -m py_compile examples/*.py
+      # The dataset is not in this repo. Set the repository variable ASENSE_DATA_URL to a
+      # .zip of the export's data folder to run every example against it.
+      - name: Download the dataset
+        if: ${{ vars.ASENSE_DATA_URL != '' }}
+        run: |
+          curl -fsSL "$ASENSE_DATA_URL" -o data.zip
+          mkdir -p dataset && unzip -q data.zip -d dataset
+        env:
+          ASENSE_DATA_URL: ${{ vars.ASENSE_DATA_URL }}
+      - name: Run every example
+        if: ${{ vars.ASENSE_DATA_URL != '' }}
+        env:
+          ASENSE_DATA: dataset/data
+        run: |
+          for f in examples/0*.py; do
+            echo "::group::$f"
+            uv run --no-project --python 3.12 --with duckdb --with polars --with pyarrow python "$f"
+            echo "::endgroup::"
+          done
