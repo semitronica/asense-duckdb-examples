@@ -30,6 +30,7 @@ or, with your own environment, `pip install duckdb polars pyarrow` and `python e
 |---|---|
 | `01_read_one_device.py` | What does this device's export hold, and over which dates? |
 | `02_resample_hourly.py` | How does raw vibration look hour by hour, and tilt day by day? |
+| `03_peak_frequency.py` | At which frequencies does the device vibrate most, hour by hour? |
 
 ## Licence
 
