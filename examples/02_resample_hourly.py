@@ -2,7 +2,8 @@
 
 DuckDB unpacks the raw accelerometer packets (64 samples per packet, x, y and z
 interleaved), converts counts to g and resamples them to one row per hour and axis:
-the mean (gravity and tilt), the RMS about that mean (vibration) and the peak-to-peak
+the mean (close to zero here: these packets carry no gravity offset), the RMS about that
+mean (vibration) and the peak-to-peak
 range. Polars then resamples the hourly tilt records to daily means.
 """
 import duckdb
