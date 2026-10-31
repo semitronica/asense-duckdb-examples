@@ -22,13 +22,14 @@ Some packets were sent before the device clock was set, so their `time` lies in 
 uv run examples/01_read_one_device.py
 ```
 
-or, with your own environment, `pip install duckdb polars` and `python examples/01_read_one_device.py`.
+or, with your own environment, `pip install duckdb polars pyarrow` and `python examples/01_read_one_device.py`.
 
 ## Examples
 
 | File | Question |
 |---|---|
 | `01_read_one_device.py` | What does this device's export hold, and over which dates? |
+| `02_resample_hourly.py` | How does raw vibration look hour by hour, and tilt day by day? |
 
 ## Licence
 
