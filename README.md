@@ -33,6 +33,7 @@ or, with your own environment, `pip install duckdb polars pyarrow` and `python e
 | `03_peak_frequency.py` | At which frequencies does the device vibrate most, hour by hour? |
 | `04_tilt_trend.py` | Is this sensor still tilting? (steps split off, temperature removed, 95 % interval) |
 | `05_fft_spectrum.py` | What does the vibration spectrum look like, and which spectra hold spikes? |
+| `06_lden_lnight.py` | How loud is it by day, evening and night? (needs an `env` table; stops cleanly without one) |
 
 ## Licence
 
