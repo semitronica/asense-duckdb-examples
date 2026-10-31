@@ -1,0 +1,35 @@
+# asense-duckdb-examples
+
+Short, runnable examples of reading Asense sensor data with [DuckDB](https://duckdb.org) and [Polars](https://pola.rs), straight from Parquet. They run on the public export of one reference sensor, ASENSE00000005, and work the same on any Parquet export of your own devices, because every export uses the same folder layout and columns.
+
+## The data
+
+Get the ASENSE00000005 export (one folder per table, `data/<table>/part-NNNNN.parquet`) and point the examples at it:
+
+```sh
+export ASENSE_DATA=/path/to/asense-dataset/data
+```
+
+Without `ASENSE_DATA`, the examples look for `../asense-dataset/data` next to this repo. The dataset's own README describes every column and the unit conversions; the examples apply those conversions in SQL so you can see them.
+
+Two things about this device shape what the examples can show. It is a stationary reference unit, so its vibration records are mostly the sensor's own noise floor, while its tilt and temperature records are real. It also has no environmental sensor, so there are no noise readings to compute Lden or Lnight from; that example works on devices that have an `env` table.
+
+Some packets were sent before the device clock was set, so their `time` lies in January 1970. Every example drops them with `time > 1.6e12`.
+
+## Run
+
+```sh
+uv run examples/01_read_one_device.py
+```
+
+or, with your own environment, `pip install duckdb polars` and `python examples/01_read_one_device.py`.
+
+## Examples
+
+| File | Question |
+|---|---|
+| `01_read_one_device.py` | What does this device's export hold, and over which dates? |
+
+## Licence
+
+See `LICENSE`.
