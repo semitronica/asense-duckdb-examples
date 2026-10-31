@@ -18,23 +18,10 @@ import duckdb
 
 from _data import VALID_TIME, files, tables
 
-if "env" not in tables():
-    print("This export has no `env` table, so there are no noise levels to compute Lden or Lnight from.")
-    print("Point ASENSE_DATA at an export of an Asense Environmental Sensor and run it again.")
-    raise SystemExit(0)
-
-duckdb.sql(f"""
-    create view captures as
-    select make_timestamp(time * 1000) as t,
-           coalesce(try_cast(json_extract_string(extra_json, '$.spl_avg_dba') as double),
-                    try_cast(json_extract_string(extra_json, '$.spl_avg_uv') as double) / 100) as dba
-    from read_parquet({files("env")!r})
-    where {VALID_TIME}
-""")
-print(duckdb.sql("""
+LDEN_SQL = """
     with c as (
         select (t - interval 7 hour)::date as day,                 -- a day runs 07:00 to 07:00
-               hour(t) as h, dba,
+               dba,
                case when hour(t) between 7 and 18 then 0
                     when hour(t) between 19 and 22 then 5
                     else 10 end as penalty
@@ -47,4 +34,18 @@ print(duckdb.sql("""
     from c
     group by day
     order by day
-"""))
+"""
+
+if "env" not in tables():
+    print("This export has no `env` table, so there are no noise levels to compute Lden or Lnight from.")
+    print("Point ASENSE_DATA at an export of an Asense Environmental Sensor and run it again.")
+else:
+    duckdb.sql(f"""
+        create or replace view captures as
+        select make_timestamp(time * 1000) as t,
+               coalesce(try_cast(json_extract_string(extra_json, '$.spl_avg_dba') as double),
+                        try_cast(json_extract_string(extra_json, '$.spl_avg_uv') as double) / 100) as dba
+        from read_parquet({files("env")!r})
+        where {VALID_TIME}
+    """)
+    print(duckdb.sql(LDEN_SQL))
