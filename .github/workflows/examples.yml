@@ -48,6 +48,11 @@ jobs:
           uv run --no-project --python 3.12 --with numpy --with pyarrow python scripts/make_fixture.py fixture/data
           ASENSE_DATA=fixture/data uv run --no-project --python 3.12 --with nbformat --with nbclient --with ipykernel \
             --with duckdb --with polars --with pyarrow python scripts/run_notebooks.py
+      # Which notebooks run in Pyodide is recorded in pyodide.json; this fails when it stops being true.
+      - name: Check pyodide.json
+        run: |
+          npm i --no-save pyodide@314.0.8
+          node scripts/check_pyodide.mjs
       # With the repository variable ASENSE_DATA_URL set (a .zip of the export's data folder),
       # the same notebooks also run on the real ASENSE00000005 export.
       - name: Download the dataset

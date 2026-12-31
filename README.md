@@ -48,6 +48,10 @@ uv run --no-project --with nbformat --with nbclient --with ipykernel --with duck
 
 The second command runs every notebook and fails on the first cell that errors.
 
+CI regenerates the notebooks and fails if they differ from the committed ones. It then runs all six on a small synthetic export (`scripts/make_fixture.py`: random numbers in the real layout, so it proves the code runs, not what the sensor shows), and on the real export too when `ASENSE_DATA_URL` is set.
+
+`pyodide.json` records which notebooks run in the browser with Pyodide: 03 to 06 do, with the same output as CPython; 01 and 02 do not, because Polars in Pyodide cannot read Parquet. `scripts/check_pyodide.mjs` keeps that record true in CI.
+
 ## Licence
 
 See `LICENSE`.

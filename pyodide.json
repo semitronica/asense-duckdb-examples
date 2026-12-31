@@ -1,0 +1,13 @@
+{
+  "pyodide": "314.0.8",
+  "checked": "2026-12-31",
+  "note": "Whether each example's code runs in Pyodide (Python in WebAssembly) with duckdb, polars and pyarrow loaded, on a synthetic export mounted as files. Output of 03 to 06 matched CPython line for line. 01 and 02 call pl.scan_parquet, which the Pyodide build of Polars does not have. A page that wants to offer 'Run here' still has to fetch the Parquet files into Pyodide's file system first.",
+  "notebooks": {
+    "01_read_one_device": false,
+    "02_resample_hourly": false,
+    "03_peak_frequency": true,
+    "04_tilt_trend": true,
+    "05_fft_spectrum": true,
+    "06_lden_lnight": true
+  }
+}

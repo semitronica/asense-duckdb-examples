@@ -3,7 +3,10 @@ import glob
 import os
 from pathlib import Path
 
-DATA = Path(os.environ.get("ASENSE_DATA", Path(__file__).resolve().parents[2] / "asense-dataset" / "data"))
+if os.environ.get("ASENSE_DATA"):
+    DATA = Path(os.environ["ASENSE_DATA"])
+else:  # next to this repo; looked up only here, so a shallow install path cannot break ASENSE_DATA runs
+    DATA = Path(__file__).resolve().parents[2] / "asense-dataset" / "data"
 
 # Packets sent before the device clock was set carry a 1970 time; drop them.
 VALID_TIME = "time > 1.6e12"
