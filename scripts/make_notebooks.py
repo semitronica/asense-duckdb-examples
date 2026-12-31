@@ -47,6 +47,8 @@ def main() -> None:
     for script in sorted((ROOT / "examples").glob("0*.py")):
         nb = nbformat.v4.new_notebook()
         nb.cells = cells(script.read_text())
+        for i, cell in enumerate(nb.cells):
+            cell["id"] = f"{script.stem[:2]}-{i:02d}"  # fixed ids, so regenerating changes nothing unless a script did
         nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
         target = ROOT / "notebooks" / f"{script.stem}.ipynb"
         nbformat.write(nb, target)
